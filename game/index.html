@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDWELL — letters rain, words drain the well</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1>WORD<span>WELL</span></h1>
+      <p class="tagline">Letters rain in. Words drain the well. Don't let it flood.</p>
+    </div>
+    <div class="hud">
+      <div class="stat"><span class="label">SCORE</span><span class="value" id="score">0</span></div>
+      <div class="stat"><span class="label">TIME</span><span class="value" id="time">90</span></div>
+      <div class="stat"><span class="label">BEST</span><span class="value" id="best">0</span></div>
+    </div>
+  </header>
+
+  <div id="timerbar" aria-hidden="true"><div id="timerfill"></div></div>
+
+  <main>
+    <section id="well-wrap" aria-label="The well">
+      <div id="flood">
+        <span class="flood-label">WELL</span>
+        <div id="floodbar"><div id="floodfill"></div></div>
+        <span id="floodpct">0% full</span>
+      </div>
+      <div id="well"></div>
+      <div id="wordbar">
+        <div id="current-word"><span class="placeholder">Click letters, or type, to build a word…</span></div>
+        <div id="wordvalue"></div>
+      </div>
+      <div id="feedback" role="status">Letters are falling — spell a word!</div>
+      <div id="controls">
+        <button id="btn-spell" type="button">SPELL IT! ⏎</button>
+        <button id="btn-clear" type="button">CLEAR ⌫</button>
+        <button id="btn-hint" type="button">HINT 💡</button>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="panel" id="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Letters rain</b> into the well, one at a time — faster and faster.</li>
+          <li><b>Click tiles or type letters</b> to build a word of 3 letters or more.</li>
+          <li><b>Press Enter</b> to spell it: its tiles vanish and the well drains.</li>
+          <li><b>Longer words score more</b> — and rare letters (Q, Z, J, X) are worth 8–10 points each.</li>
+          <li><b>Wrong word?</b> A penalty letter falls at once.</li>
+          <li><b>Round ends</b> when the 90-second clock runs out — or when a letter falls into a full column and the well <b>floods</b>.</li>
+        </ol>
+        <p class="twist"><b>The twist:</b> the board is the timer. Every letter you leave sitting in the well is a letter closer to the flood — so you are always choosing between a quick short word now and a long word that drains more later.</p>
+        <p class="keys"><b>Keys:</b> type letters · Enter spell · Backspace undo · Esc clear · Space start · P pause · R restart</p>
+      </div>
+      <div class="panel" id="words-panel">
+        <h2>WORDS SPELLED <span id="wordcount">0</span></h2>
+        <ol id="wordlist"><li class="empty">No words yet — the rain has started.</li></ol>
+      </div>
+    </aside>
+  </main>
+
+  <footer>WORDWELL — an original word game. No network, no account, just rain and words.</footer>
+</div>
+
+<div id="overlay" class="hidden">
+  <div id="overlay-card">
+    <div id="overlay-title-screen">
+      <h1>WORD<span>WELL</span></h1>
+      <p class="big-twist">Letters rain into the well.<br>Spell words to drain it before it floods.</p>
+      <div class="rules-short">
+        <p>🖱️ <b>Click tiles</b> or <b>type letters</b> to build a word (3+ letters).</p>
+        <p>⏎ <b>Enter</b> spells it — its tiles vanish, you score.</p>
+        <p>🌧️ A letter falls every second or so. A full column <b>floods</b> the well.</p>
+        <p>⏱️ <b>90 seconds.</b> Long words drain more. Rare letters pay more.</p>
+      </div>
+      <button id="btn-start" type="button">START — PRESS SPACE</button>
+      <p class="fine">Mouse and keyboard both work. P pauses. R restarts.</p>
+    </div>
+    <div id="overlay-over-screen" class="hidden">
+      <h1 id="over-heading">TIME'S UP!</h1>
+      <p id="over-reason"></p>
+      <div id="over-stats"></div>
+      <button id="btn-again" type="button">PLAY AGAIN — PRESS R</button>
+      <p class="fine">Your best score is kept on this computer.</p>
+    </div>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
